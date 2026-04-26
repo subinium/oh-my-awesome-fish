@@ -30,14 +30,14 @@
 | 고전 도구의 모던 리부트 | `neo-X` | [`neovim`](https://github.com/neovim/neovim) ![](https://img.shields.io/github/stars/neovim/neovim?style=social) |
 | `npm create`용 프로젝트 스캐폴더 | `create-X` | [`create-react-app`](https://github.com/facebook/create-react-app) ![](https://img.shields.io/github/stars/facebook/create-react-app?style=social) |
 | 더 가벼운 대체 라이브러리 | `nano-X` / `tiny-X` | [`nanoid`](https://github.com/ai/nanoid) ![](https://img.shields.io/github/stars/ai/nanoid?style=social) |
-| Llama 모델 위 LLM 도구 | `llama-*` | [`ollama`](https://github.com/ollama/ollama) ![](https://img.shields.io/github/stars/ollama/ollama?style=social) |
+| Llama 모델 위 LLM 도구 | `*llama*` | [`ollama`](https://github.com/ollama/ollama) ![](https://img.shields.io/github/stars/ollama/ollama?style=social) |
 | 멀티 모듈 SDK | `X-kit` | [`SvelteKit`](https://github.com/sveltejs/kit) ![](https://img.shields.io/github/stars/sveltejs/kit?style=social) |
 | 터미널 도구 | `X-cli` | [`aws-cli`](https://github.com/aws/aws-cli) ![](https://img.shields.io/github/stars/aws/aws-cli?style=social) |
 | 자동화 봇 | `X-bot` | [`hubot`](https://github.com/hubotio/hubot) ![](https://img.shields.io/github/stars/hubotio/hubot?style=social) |
-| 의견 있는 풀스택 묶음 | `X-stack` | [`OpenStack`](https://github.com/openstack/openstack) ![](https://img.shields.io/github/stars/openstack/openstack?style=social) |
-| 경량 변형 | `X-lite` | [`SQLite`](https://github.com/sqlite/sqlite) ![](https://img.shields.io/github/stars/sqlite/sqlite?style=social) |
+| 인프라/플랫폼 스택 | `X-stack` | [`OpenStack`](https://github.com/openstack/openstack) ![](https://img.shields.io/github/stars/openstack/openstack?style=social) |
+| 경량/임베디드 변형 | `X-lite` | [`SQLite`](https://github.com/sqlite/sqlite) ![](https://img.shields.io/github/stars/sqlite/sqlite?style=social) |
 | LLM 에이전트 / 앱 | `X-gpt` | [`AutoGPT`](https://github.com/Significant-Gravitas/AutoGPT) ![](https://img.shields.io/github/stars/Significant-Gravitas/AutoGPT?style=social) |
-| 중국풍 무엇이든 🐟 | `*-fish` | [`MiroFish`](https://github.com/666ghj/MiroFish) ![](https://img.shields.io/github/stars/666ghj/MiroFish?style=social) |
+| 중국 OSS의 fish 네이밍 클러스터 🐟 | `*-fish` | [`MiroFish`](https://github.com/666ghj/MiroFish) ![](https://img.shields.io/github/stars/666ghj/MiroFish?style=social) |
 
 ---
 
@@ -89,7 +89,8 @@
 
 #### (b) 오픈소스 대안
 - **When**: 폐쇄형/재라이선스된 제품을 포크해 "이게 오픈"임을 알릴 때. 2020년대 사례 다수는 source-available 라이선스(SSPL, BUSL, ELv2, RSAL) 전환에 대한 커뮤니티 대응.
-- **Origin**: [`OpenTofu`](https://github.com/opentofu/opentofu) — HashiCorp가 Terraform을 2023.08.10 BUSL로 전환하자 2023.08.25 fork 발표, 같은 해 9월 Linux Foundation 산하로 편입.
+- **계보**: 패턴 자체는 최근 라이선스 전환 사태보다 훨씬 오래됐다 — OpenSSH(1999), OpenJDK(2007), OpenSearch(2021, Elasticsearch fork) 등이 모두 선행.
+- **2020년대 대표 사례**: [`OpenTofu`](https://github.com/opentofu/opentofu) — HashiCorp가 Terraform을 2023.08.10 BUSL로 전환하자 2023.08.25 fork 발표, 같은 해 9월 Linux Foundation 산하로 편입.
 
 **Notable repos:**
 - [`open-webui/open-webui`](https://github.com/open-webui/open-webui) ![](https://img.shields.io/github/stars/open-webui/open-webui?style=social)
@@ -149,7 +150,7 @@
 사이즈 강조.
 
 - **When**: 명백한 대안보다 실제로 작고, 그게 핵심 셀링포인트일 때.
-- **느슨한 위계**: `nano < tiny < mini < micro`.
+- **느슨한 크기 감각** (엄밀한 표준 아님): `nano / tiny / mini / micro` 모두 "작음"을 강조하는 표현이지만, `nano`·`micro`는 SI 접두어, `tiny`·`mini`는 일반 형용사라 엄격한 위계로 읽지 말 것.
 - **Origin**: [`ai/nanoid`](https://github.com/ai/nanoid) — 118 bytes (minified + brotli, uuid 423 bytes 대비).
 
 **Notable repos:**
@@ -235,14 +236,15 @@ Meta Llama 모델 기반 LLM 도구. 2023.02 LLaMA 공개 이후 폭증.
 
 ### `*-stack`
 
-의견 있는 풀스택 묶음.
+"여러 레이어를 묶었다"는 두 가지 의미.
 
-- **When**: 특정 조합(프론트 + 백 + DB + ORM 등)을 한 제품/스캐폴드로 패키징할 때.
+- **(a) 인프라/플랫폼 스택**: 함께 작동하는 서비스 묶음. [`openstack/openstack`](https://github.com/openstack/openstack)이 대표적 — 데이터센터의 컴퓨트·스토리지·네트워킹을 제어하는 cloud OS이지 웹앱 스캐폴드는 아니다.
+- **(b) 웹/앱 스택의 브랜딩 라벨**: 특정 조합(프론트 + 백 + DB + ORM 등)을 가리키는 마케팅 용어. T3 Stack, MEAN stack, LAMP stack 등 — 보통 레포 이름보다는 브랜드 표현.
 
 **Notable repos:**
 - [`openstack/openstack`](https://github.com/openstack/openstack) ![](https://img.shields.io/github/stars/openstack/openstack?style=social)
 
-> "X-stack"은 레포 이름보다 **브랜딩 라벨**로 더 흔하다 (T3 Stack, MEAN stack, LAMP stack). T3 Stack은 [`t3-oss/create-t3-app`](https://github.com/t3-oss/create-t3-app)에, MEAN은 [`linnovate/mean`](https://github.com/linnovate/mean)에 — suffix는 마케팅에 박히지 URL에는 안 박힌다.
+> 브랜딩 라벨은 정작 레포 이름에 잘 안 들어간다. T3 Stack은 [`t3-oss/create-t3-app`](https://github.com/t3-oss/create-t3-app)에, MEAN은 [`linnovate/mean`](https://github.com/linnovate/mean)에 — suffix는 마케팅에 박히지 URL에는 안 박힌다.
 
 ---
 
@@ -266,7 +268,7 @@ LLM 기반 앱과 에이전트. ChatGPT 출시(2022.11) 이후 2023.03–04에 �
 | Suffix | 의미 | 대표 사례 |
 |---|---|---|
 | `*-hub` | 중앙 레지스트리 / 멀티유저 플랫폼 | [`jupyterhub/jupyterhub`](https://github.com/jupyterhub/jupyterhub) ![](https://img.shields.io/github/stars/jupyterhub/jupyterhub?style=social) |
-| `*-lite` | 경량 변형 | [`sqlite/sqlite`](https://github.com/sqlite/sqlite) ![](https://img.shields.io/github/stars/sqlite/sqlite?style=social) |
+| `*-lite` | 경량/임베디드 변형 | [`sqlite/sqlite`](https://github.com/sqlite/sqlite) ![](https://img.shields.io/github/stars/sqlite/sqlite?style=social) — "lite = 가볍고 임베디드" 네이밍 감각의 역사적 예시 (축소판 fork가 아님) |
 | `*-x` / `*X` | 확장 / 시리즈 / 실험적 | [`statelyai/xstate`](https://github.com/statelyai/xstate) ![](https://img.shields.io/github/stars/statelyai/xstate?style=social), [`nrwl/nx`](https://github.com/nrwl/nx) ![](https://img.shields.io/github/stars/nrwl/nx?style=social) |
 | `*-rs` / `*-py` / `*-go` / `*-js` | 언어 포팅 / 바인딩 | 2024+ 트렌드: suffix 빼고 새 이름(`ripgrep`, `bat`, `fd`) |
 
@@ -274,7 +276,7 @@ LLM 기반 앱과 에이전트. ChatGPT 출시(2022.11) 이후 2023.03–04에 �
 
 ## 도구 종속 패턴
 
-네이밍 컨벤션이 아니라 **특정 도구가 강제하는 규칙**. 그 도구를 쓸 때만 따른다.
+일반 네이밍 컨벤션이 아니라 **특정 도구가 강제하거나 그 생태계에서 굳어진 관례**. 일부는 자동 발견 때문에 필수, 일부는 호환성 시그널에 가깝다. 해당 도구를 쓸 때만 따른다.
 
 | 패턴 | 도구 | 이유 |
 |---|---|---|
@@ -298,6 +300,6 @@ LLM 기반 앱과 에이전트. ChatGPT 출시(2022.11) 이후 2023.03–04에 �
 **Notable repos:**
 - [`666ghj/MiroFish`](https://github.com/666ghj/MiroFish) ![](https://img.shields.io/github/stars/666ghj/MiroFish?style=social) — 멀티 에이전트 swarm-intelligence 예측 엔진 (2025.12, BettaFish 후속)
 - [`666ghj/BettaFish`](https://github.com/666ghj/BettaFish) ![](https://img.shields.io/github/stars/666ghj/BettaFish?style=social) — "微舆", 중국·국제 SNS 플랫폼 멀티 에이전트 여론 분석 (2024)
-- [`fishaudio/fish-speech`](https://github.com/fishaudio/fish-speech) ![](https://img.shields.io/github/stars/fishaudio/fish-speech?style=social) — 오픈소스 TTS / 보이스 클로닝. 운영사 [Hanabi AI](https://hanabi.ai/)는 SF 기반 스타트업으로 창업자가 중국계 디아스포라
+- [`fishaudio/fish-speech`](https://github.com/fishaudio/fish-speech) ![](https://img.shields.io/github/stars/fishaudio/fish-speech?style=social) — 오픈소스 TTS / 보이스 클로닝. [Hanabi AI](https://hanabi.ai/) / Fish Audio 음성 합성 생태계의 일부
 - [`Usagi-org/ai-goofish-monitor`](https://github.com/Usagi-org/ai-goofish-monitor) ![](https://img.shields.io/github/stars/Usagi-org/ai-goofish-monitor?style=social) — Playwright + LLM로 자연어 쿼리 기반 Xianyu 매물 모니터링 (2025)
-- [`alibaba/fish-redux`](https://github.com/alibaba/fish-redux) ![](https://img.shields.io/github/stars/alibaba/fish-redux?style=social) — Alibaba Xianyu 팀의 Flutter Redux 프레임워크 (2019, **2022.02 이후 미유지보수**)
+- [`alibaba/fish-redux`](https://github.com/alibaba/fish-redux) ![](https://img.shields.io/github/stars/alibaba/fish-redux?style=social) — Alibaba Xianyu 팀의 Flutter Redux 프레임워크 (2019; **`master` 기준 2021년 이후 커밋 없음**)

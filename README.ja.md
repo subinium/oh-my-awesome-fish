@@ -30,14 +30,14 @@
 | 古いツールのモダン版リブート | `neo-X` | [`neovim`](https://github.com/neovim/neovim) ![](https://img.shields.io/github/stars/neovim/neovim?style=social) |
 | `npm create` 用のスキャフォルダ | `create-X` | [`create-react-app`](https://github.com/facebook/create-react-app) ![](https://img.shields.io/github/stars/facebook/create-react-app?style=social) |
 | より軽量な代替ライブラリ | `nano-X` / `tiny-X` | [`nanoid`](https://github.com/ai/nanoid) ![](https://img.shields.io/github/stars/ai/nanoid?style=social) |
-| Llama モデル上の LLM ツール | `llama-*` | [`ollama`](https://github.com/ollama/ollama) ![](https://img.shields.io/github/stars/ollama/ollama?style=social) |
+| Llama モデル上の LLM ツール | `*llama*` | [`ollama`](https://github.com/ollama/ollama) ![](https://img.shields.io/github/stars/ollama/ollama?style=social) |
 | マルチモジュール SDK | `X-kit` | [`SvelteKit`](https://github.com/sveltejs/kit) ![](https://img.shields.io/github/stars/sveltejs/kit?style=social) |
 | ターミナルツール | `X-cli` | [`aws-cli`](https://github.com/aws/aws-cli) ![](https://img.shields.io/github/stars/aws/aws-cli?style=social) |
 | 自動化ボット | `X-bot` | [`hubot`](https://github.com/hubotio/hubot) ![](https://img.shields.io/github/stars/hubotio/hubot?style=social) |
-| 主張のあるフルスタック束 | `X-stack` | [`OpenStack`](https://github.com/openstack/openstack) ![](https://img.shields.io/github/stars/openstack/openstack?style=social) |
-| 軽量バリアント | `X-lite` | [`SQLite`](https://github.com/sqlite/sqlite) ![](https://img.shields.io/github/stars/sqlite/sqlite?style=social) |
+| インフラ / プラットフォームのスタック | `X-stack` | [`OpenStack`](https://github.com/openstack/openstack) ![](https://img.shields.io/github/stars/openstack/openstack?style=social) |
+| 軽量 / 組み込み向けバリアント | `X-lite` | [`SQLite`](https://github.com/sqlite/sqlite) ![](https://img.shields.io/github/stars/sqlite/sqlite?style=social) |
 | LLM エージェント / アプリ | `X-gpt` | [`AutoGPT`](https://github.com/Significant-Gravitas/AutoGPT) ![](https://img.shields.io/github/stars/Significant-Gravitas/AutoGPT?style=social) |
-| 中華テイスト全般 🐟 | `*-fish` | [`MiroFish`](https://github.com/666ghj/MiroFish) ![](https://img.shields.io/github/stars/666ghj/MiroFish?style=social) |
+| 中国 OSS の小さな fish 命名クラスタ 🐟 | `*-fish` | [`MiroFish`](https://github.com/666ghj/MiroFish) ![](https://img.shields.io/github/stars/666ghj/MiroFish?style=social) |
 
 ---
 
@@ -89,7 +89,8 @@
 
 #### (b) オープンな代替
 - **When**: クローズド／再ライセンスされた製品を fork し「こちらこそオープン」を示したいとき。2020 年代の事例の多くは、ソース利用可能ライセンス(SSPL、BUSL、ELv2、RSAL)への切り替えへのコミュニティ側の応答。
-- **Origin**: [`OpenTofu`](https://github.com/opentofu/opentofu) —— HashiCorp が 2023-08-10 に Terraform を BUSL に変更したのを受け、2023-08-25 に fork を発表。同年 9 月に Linux Foundation 配下へ。
+- **系譜**: パターン自体は近年のライセンス転換騒動よりずっと古い —— OpenSSH(1999)、OpenJDK(2007)、OpenSearch(2021、Elasticsearch fork)などが先行している。
+- **2020 年代の代表事例**: [`OpenTofu`](https://github.com/opentofu/opentofu) —— HashiCorp が 2023-08-10 に Terraform を BUSL に変更したのを受け、2023-08-25 に fork を発表。同年 9 月に Linux Foundation 配下へ。
 
 **Notable repos:**
 - [`open-webui/open-webui`](https://github.com/open-webui/open-webui) ![](https://img.shields.io/github/stars/open-webui/open-webui?style=social)
@@ -149,7 +150,7 @@
 サイズの強調。
 
 - **When**: 明らかな代替よりも実際に小さく、それが核となるセールスポイントのとき。
-- **緩い大小**: `nano < tiny < mini < micro`。
+- **緩い大きさの感覚**(厳密な標準ではない): `nano / tiny / mini / micro` はどれも「小ささ」を強調する語だが、`nano`・`micro` は SI 接頭辞、`tiny`・`mini` は普通の形容詞であり、厳密な階層として読まないこと。
 - **Origin**: [`ai/nanoid`](https://github.com/ai/nanoid) —— 118 バイト(minified + brotli。uuid は 423 バイト)。
 
 **Notable repos:**
@@ -235,14 +236,15 @@ Meta Llama モデル周辺の LLM ツール。Meta が 2023-02 に LLaMA を公�
 
 ### `*-stack`
 
-主張のあるフルスタック束。
+「複数レイヤを束ねる」二つの意味。
 
-- **When**: 特定の組み合わせ(フロント + バック + DB + ORM など)を一つのプロダクト／スキャフォルドとして提供するとき。
+- **(a) インフラ / プラットフォームスタック**: 連携して動くサービス群のセット。[`openstack/openstack`](https://github.com/openstack/openstack) が代表例 —— データセンターのコンピュート・ストレージ・ネットワーキングを制御する cloud OS であり、Web アプリのスキャフォルドではない。
+- **(b) Web/アプリスタックのブランドラベル**: 特定の組み合わせ(フロント + バック + DB + ORM など)を指すマーケティング用語。T3 Stack、MEAN stack、LAMP stack など —— 多くはリポジトリ名ではなくブランド名に現れる。
 
 **Notable repos:**
 - [`openstack/openstack`](https://github.com/openstack/openstack) ![](https://img.shields.io/github/stars/openstack/openstack?style=social)
 
-> 「X-stack」はリポジトリ名というより**ブランドラベル**として使われることが多い(T3 Stack、MEAN stack、LAMP stack)。T3 Stack の実体は [`t3-oss/create-t3-app`](https://github.com/t3-oss/create-t3-app)、MEAN は [`linnovate/mean`](https://github.com/linnovate/mean) —— サフィックスはマーケティングに残るが、URL には残らない。
+> ブランドラベル系はリポジトリ名にはあまり残らない。T3 Stack の実体は [`t3-oss/create-t3-app`](https://github.com/t3-oss/create-t3-app)、MEAN は [`linnovate/mean`](https://github.com/linnovate/mean) —— サフィックスはマーケティングに残るが、URL には残らない。
 
 ---
 
@@ -266,7 +268,7 @@ LLM 駆動のアプリとエージェント。ChatGPT 公開(2022-11)後、2023-
 | Suffix | 意味 | 代表例 |
 |---|---|---|
 | `*-hub` | 中央レジストリ / マルチユーザープラットフォーム | [`jupyterhub/jupyterhub`](https://github.com/jupyterhub/jupyterhub) ![](https://img.shields.io/github/stars/jupyterhub/jupyterhub?style=social) |
-| `*-lite` | 軽量バリアント | [`sqlite/sqlite`](https://github.com/sqlite/sqlite) ![](https://img.shields.io/github/stars/sqlite/sqlite?style=social) |
+| `*-lite` | 軽量 / 組み込み向けバリアント | [`sqlite/sqlite`](https://github.com/sqlite/sqlite) ![](https://img.shields.io/github/stars/sqlite/sqlite?style=social) —— 「lite = 軽量・組み込み可能」という命名感の歴史的な事例で、削減版 fork ではない |
 | `*-x` / `*X` | 拡張 / シリーズ / 実験的 | [`statelyai/xstate`](https://github.com/statelyai/xstate) ![](https://img.shields.io/github/stars/statelyai/xstate?style=social)、[`nrwl/nx`](https://github.com/nrwl/nx) ![](https://img.shields.io/github/stars/nrwl/nx?style=social) |
 | `*-rs` / `*-py` / `*-go` / `*-js` | 言語移植 / バインディング | 2024+ のトレンド:サフィックスを外し、新しい名前を付ける(`ripgrep`、`bat`、`fd`) |
 
@@ -274,7 +276,7 @@ LLM 駆動のアプリとエージェント。ChatGPT 公開(2022-11)後、2023-
 
 ## ツール固有のパターン
 
-これらは命名規約というより、**特定のツールが強制するルール**。そのツールを使うときだけ従う。
+これらは一般的な命名規約というより、**特定のツールが強制する、もしくはそのエコシステムで定着したルール**。自動検出のため必須なものもあれば、互換性シグナルにすぎないものもある。そのツールを使うときだけ従う。
 
 | パターン | ツール | 理由 |
 |---|---|---|
@@ -298,6 +300,6 @@ LLM 駆動のアプリとエージェント。ChatGPT 公開(2022-11)後、2023-
 **Notable repos:**
 - [`666ghj/MiroFish`](https://github.com/666ghj/MiroFish) ![](https://img.shields.io/github/stars/666ghj/MiroFish?style=social) —— マルチエージェントのスウォーム知能予測エンジン(2025-12、BettaFish 後継)
 - [`666ghj/BettaFish`](https://github.com/666ghj/BettaFish) ![](https://img.shields.io/github/stars/666ghj/BettaFish?style=social) —— 「微舆」、中国・国際 SNS 横断のマルチエージェント世論分析(2024)
-- [`fishaudio/fish-speech`](https://github.com/fishaudio/fish-speech) ![](https://img.shields.io/github/stars/fishaudio/fish-speech?style=social) —— OSS の TTS / 音声クローニング。運営は [Hanabi AI](https://hanabi.ai/)、サンフランシスコのスタートアップで創業者は中国系
+- [`fishaudio/fish-speech`](https://github.com/fishaudio/fish-speech) ![](https://img.shields.io/github/stars/fishaudio/fish-speech?style=social) —— OSS の TTS / 音声クローニング。[Hanabi AI](https://hanabi.ai/) / Fish Audio の音声合成エコシステムの一部
 - [`Usagi-org/ai-goofish-monitor`](https://github.com/Usagi-org/ai-goofish-monitor) ![](https://img.shields.io/github/stars/Usagi-org/ai-goofish-monitor?style=social) —— Playwright + LLM で自然言語クエリを使い Xianyu の出品をモニター(2025)
-- [`alibaba/fish-redux`](https://github.com/alibaba/fish-redux) ![](https://img.shields.io/github/stars/alibaba/fish-redux?style=social) —— アリババ Xianyu チームによる Flutter Redux フレームワーク(2019、**2022-02 以降メンテナンスなし**)
+- [`alibaba/fish-redux`](https://github.com/alibaba/fish-redux) ![](https://img.shields.io/github/stars/alibaba/fish-redux?style=social) —— アリババ Xianyu チームによる Flutter Redux フレームワーク(2019;**`master` は 2021 年以降コミットなし**)

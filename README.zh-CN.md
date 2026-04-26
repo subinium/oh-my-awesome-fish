@@ -30,14 +30,14 @@
 | 经典工具的现代化重启 | `neo-X` | [`neovim`](https://github.com/neovim/neovim) ![](https://img.shields.io/github/stars/neovim/neovim?style=social) |
 | `npm create` 用脚手架 | `create-X` | [`create-react-app`](https://github.com/facebook/create-react-app) ![](https://img.shields.io/github/stars/facebook/create-react-app?style=social) |
 | 更轻量的替代库 | `nano-X` / `tiny-X` | [`nanoid`](https://github.com/ai/nanoid) ![](https://img.shields.io/github/stars/ai/nanoid?style=social) |
-| Llama 模型上的 LLM 工具 | `llama-*` | [`ollama`](https://github.com/ollama/ollama) ![](https://img.shields.io/github/stars/ollama/ollama?style=social) |
+| Llama 模型上的 LLM 工具 | `*llama*` | [`ollama`](https://github.com/ollama/ollama) ![](https://img.shields.io/github/stars/ollama/ollama?style=social) |
 | 多模块 SDK | `X-kit` | [`SvelteKit`](https://github.com/sveltejs/kit) ![](https://img.shields.io/github/stars/sveltejs/kit?style=social) |
 | 终端工具 | `X-cli` | [`aws-cli`](https://github.com/aws/aws-cli) ![](https://img.shields.io/github/stars/aws/aws-cli?style=social) |
 | 自动化机器人 | `X-bot` | [`hubot`](https://github.com/hubotio/hubot) ![](https://img.shields.io/github/stars/hubotio/hubot?style=social) |
-| 主张型全栈打包 | `X-stack` | [`OpenStack`](https://github.com/openstack/openstack) ![](https://img.shields.io/github/stars/openstack/openstack?style=social) |
-| 精简版本 | `X-lite` | [`SQLite`](https://github.com/sqlite/sqlite) ![](https://img.shields.io/github/stars/sqlite/sqlite?style=social) |
+| 基础设施 / 平台栈 | `X-stack` | [`OpenStack`](https://github.com/openstack/openstack) ![](https://img.shields.io/github/stars/openstack/openstack?style=social) |
+| 轻量 / 嵌入式变体 | `X-lite` | [`SQLite`](https://github.com/sqlite/sqlite) ![](https://img.shields.io/github/stars/sqlite/sqlite?style=social) |
 | LLM 智能体 / 应用 | `X-gpt` | [`AutoGPT`](https://github.com/Significant-Gravitas/AutoGPT) ![](https://img.shields.io/github/stars/Significant-Gravitas/AutoGPT?style=social) |
-| 任何带中国味儿的 🐟 | `*-fish` | [`MiroFish`](https://github.com/666ghj/MiroFish) ![](https://img.shields.io/github/stars/666ghj/MiroFish?style=social) |
+| 中国 OSS 中的 fish 命名小集群 🐟 | `*-fish` | [`MiroFish`](https://github.com/666ghj/MiroFish) ![](https://img.shields.io/github/stars/666ghj/MiroFish?style=social) |
 
 ---
 
@@ -89,7 +89,8 @@
 
 #### (b) 开源替代
 - **When**: 派生闭源／重新授权产品,以"这才是开源"标识自身。2020 年代多数案例都是社区对源码可用许可证(SSPL、BUSL、ELv2、RSAL)转换的回应。
-- **Origin**: [`OpenTofu`](https://github.com/opentofu/opentofu) —— HashiCorp 于 2023-08-10 将 Terraform 切到 BUSL 后,2023-08-25 宣布 fork,同年 9 月并入 Linux Foundation。
+- **谱系**: 该模式本身远早于近期的许可证风波 —— OpenSSH(1999)、OpenJDK(2007)、OpenSearch(2021,Elasticsearch fork)等都先于此。
+- **2020 年代代表案例**: [`OpenTofu`](https://github.com/opentofu/opentofu) —— HashiCorp 于 2023-08-10 将 Terraform 切到 BUSL 后,2023-08-25 宣布 fork,同年 9 月并入 Linux Foundation。
 
 **Notable repos:**
 - [`open-webui/open-webui`](https://github.com/open-webui/open-webui) ![](https://img.shields.io/github/stars/open-webui/open-webui?style=social)
@@ -149,7 +150,7 @@
 突出体积。
 
 - **When**: 比明显的替代品更小,且这正是核心卖点时。
-- **大致量级**: `nano < tiny < mini < micro`。
+- **大致大小感** (并非严格标准): `nano / tiny / mini / micro` 都强调"小",但 `nano`、`micro` 是 SI 词头,`tiny`、`mini` 只是普通形容词,不要当成严格层级来看。
 - **Origin**: [`ai/nanoid`](https://github.com/ai/nanoid) —— 118 字节(minified + brotli,uuid 为 423 字节)。
 
 **Notable repos:**
@@ -235,14 +236,15 @@
 
 ### `*-stack`
 
-主张型全栈打包。
+"多层打包"的两种含义。
 
-- **When**: 把特定组合(前端 + 后端 + 数据库 + ORM 等)作为单一产品或脚手架交付时。
+- **(a) 基础设施 / 平台栈**: 协同工作的服务集合。[`openstack/openstack`](https://github.com/openstack/openstack) 是典型 —— 它是一套控制数据中心计算、存储、网络的 cloud OS,并不是 Web 应用脚手架。
+- **(b) Web/应用栈的品牌标签**: 指代特定组合(前端 + 后端 + DB + ORM 等)的营销术语。T3 Stack、MEAN stack、LAMP stack 等 —— 通常存在于品牌名而非仓库名。
 
 **Notable repos:**
 - [`openstack/openstack`](https://github.com/openstack/openstack) ![](https://img.shields.io/github/stars/openstack/openstack?style=social)
 
-> "X-stack" 更多作为**品牌标签**存在(T3 Stack、MEAN stack、LAMP stack)而非仓库名。T3 Stack 实际位于 [`t3-oss/create-t3-app`](https://github.com/t3-oss/create-t3-app),MEAN 在 [`linnovate/mean`](https://github.com/linnovate/mean) —— 后缀出现在营销文案里,而非 URL 里。
+> 品牌标签那一类很少落到仓库名上。T3 Stack 实际位于 [`t3-oss/create-t3-app`](https://github.com/t3-oss/create-t3-app),MEAN 在 [`linnovate/mean`](https://github.com/linnovate/mean) —— 后缀出现在营销文案里,而非 URL 里。
 
 ---
 
@@ -266,7 +268,7 @@ LLM 应用与智能体。ChatGPT 于 2022-11 问世后,2023-03/04 爆发。
 | Suffix | 含义 | 代表 |
 |---|---|---|
 | `*-hub` | 中央注册中心 / 多用户平台 | [`jupyterhub/jupyterhub`](https://github.com/jupyterhub/jupyterhub) ![](https://img.shields.io/github/stars/jupyterhub/jupyterhub?style=social) |
-| `*-lite` | 轻量变体 | [`sqlite/sqlite`](https://github.com/sqlite/sqlite) ![](https://img.shields.io/github/stars/sqlite/sqlite?style=social) |
+| `*-lite` | 轻量 / 嵌入式变体 | [`sqlite/sqlite`](https://github.com/sqlite/sqlite) ![](https://img.shields.io/github/stars/sqlite/sqlite?style=social) —— "lite = 轻量、可嵌入"命名感的历史性范例,并非"裁剪版"fork |
 | `*-x` / `*X` | 扩展 / 系列 / 实验性 | [`statelyai/xstate`](https://github.com/statelyai/xstate) ![](https://img.shields.io/github/stars/statelyai/xstate?style=social),[`nrwl/nx`](https://github.com/nrwl/nx) ![](https://img.shields.io/github/stars/nrwl/nx?style=social) |
 | `*-rs` / `*-py` / `*-go` / `*-js` | 语言移植 / 绑定 | 2024+ 趋势:省掉后缀,起新名(`ripgrep`、`bat`、`fd`) |
 
@@ -274,7 +276,7 @@ LLM 应用与智能体。ChatGPT 于 2022-11 问世后,2023-03/04 爆发。
 
 ## 工具专属的命名规则
 
-它们不是命名"约定",而是**特定工具强制要求的规则**。只在使用该工具时遵守。
+它们不是通用命名"约定",而是**特定工具强制要求或在其生态内固化下来的规则**。一部分因自动发现而必须遵守,一部分只是兼容性信号。只在使用该工具时遵守。
 
 | 模式 | 工具 | 理由 |
 |---|---|---|
@@ -298,6 +300,6 @@ LLM 应用与智能体。ChatGPT 于 2022-11 问世后,2023-03/04 爆发。
 **Notable repos:**
 - [`666ghj/MiroFish`](https://github.com/666ghj/MiroFish) ![](https://img.shields.io/github/stars/666ghj/MiroFish?style=social) —— 多智能体群体智能预测引擎(2025-12,BettaFish 后继)
 - [`666ghj/BettaFish`](https://github.com/666ghj/BettaFish) ![](https://img.shields.io/github/stars/666ghj/BettaFish?style=social) —— "微舆",跨中外社交平台的多智能体舆情分析(2024)
-- [`fishaudio/fish-speech`](https://github.com/fishaudio/fish-speech) ![](https://img.shields.io/github/stars/fishaudio/fish-speech?style=social) —— 开源 TTS / 语音克隆。运营方 [Hanabi AI](https://hanabi.ai/) 是旧金山初创,创始人为华裔工程师
+- [`fishaudio/fish-speech`](https://github.com/fishaudio/fish-speech) ![](https://img.shields.io/github/stars/fishaudio/fish-speech?style=social) —— 开源 TTS / 语音克隆,属于 [Hanabi AI](https://hanabi.ai/) / Fish Audio 语音合成生态的一部分
 - [`Usagi-org/ai-goofish-monitor`](https://github.com/Usagi-org/ai-goofish-monitor) ![](https://img.shields.io/github/stars/Usagi-org/ai-goofish-monitor?style=social) —— 用 Playwright + LLM 通过自然语言查询监控闲鱼商品(2025)
-- [`alibaba/fish-redux`](https://github.com/alibaba/fish-redux) ![](https://img.shields.io/github/stars/alibaba/fish-redux?style=social) —— 阿里巴巴闲鱼团队的 Flutter Redux 框架(2019,**自 2022-02 起未再维护**)
+- [`alibaba/fish-redux`](https://github.com/alibaba/fish-redux) ![](https://img.shields.io/github/stars/alibaba/fish-redux?style=social) —— 阿里巴巴闲鱼团队的 Flutter Redux 框架(2019;**`master` 自 2021 年以后再无提交**)

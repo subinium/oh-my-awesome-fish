@@ -30,14 +30,14 @@ Picking a name for your next repo? Jump to [Quick Pick](#quick-pick) for the 5-s
 | A modern reboot of an old tool | `neo-X` | [`neovim`](https://github.com/neovim/neovim) ![](https://img.shields.io/github/stars/neovim/neovim?style=social) |
 | A `npm create` scaffolder | `create-X` | [`create-react-app`](https://github.com/facebook/create-react-app) ![](https://img.shields.io/github/stars/facebook/create-react-app?style=social) |
 | A small alternative library | `nano-X` / `tiny-X` | [`nanoid`](https://github.com/ai/nanoid) ![](https://img.shields.io/github/stars/ai/nanoid?style=social) |
-| LLM tooling on Llama models | `llama-*` | [`ollama`](https://github.com/ollama/ollama) ![](https://img.shields.io/github/stars/ollama/ollama?style=social) |
+| LLM tooling on Llama models | `*llama*` | [`ollama`](https://github.com/ollama/ollama) ![](https://img.shields.io/github/stars/ollama/ollama?style=social) |
 | A multi-module SDK | `X-kit` | [`SvelteKit`](https://github.com/sveltejs/kit) ![](https://img.shields.io/github/stars/sveltejs/kit?style=social) |
 | A terminal tool | `X-cli` | [`aws-cli`](https://github.com/aws/aws-cli) ![](https://img.shields.io/github/stars/aws/aws-cli?style=social) |
 | An automation agent | `X-bot` | [`hubot`](https://github.com/hubotio/hubot) ![](https://img.shields.io/github/stars/hubotio/hubot?style=social) |
-| An opinionated full-stack bundle | `X-stack` | [`OpenStack`](https://github.com/openstack/openstack) ![](https://img.shields.io/github/stars/openstack/openstack?style=social) |
-| A stripped-down variant | `X-lite` | [`SQLite`](https://github.com/sqlite/sqlite) ![](https://img.shields.io/github/stars/sqlite/sqlite?style=social) |
+| An infrastructure or platform stack | `X-stack` | [`OpenStack`](https://github.com/openstack/openstack) ![](https://img.shields.io/github/stars/openstack/openstack?style=social) |
+| A lightweight / embedded variant | `X-lite` | [`SQLite`](https://github.com/sqlite/sqlite) ![](https://img.shields.io/github/stars/sqlite/sqlite?style=social) |
 | LLM agent or app | `X-gpt` | [`AutoGPT`](https://github.com/Significant-Gravitas/AutoGPT) ![](https://img.shields.io/github/stars/Significant-Gravitas/AutoGPT?style=social) |
-| Anything China-flavored 🐟 | `*-fish` | [`MiroFish`](https://github.com/666ghj/MiroFish) ![](https://img.shields.io/github/stars/666ghj/MiroFish?style=social) |
+| A small Chinese-OSS naming cluster 🐟 | `*-fish` | [`MiroFish`](https://github.com/666ghj/MiroFish) ![](https://img.shields.io/github/stars/666ghj/MiroFish?style=social) |
 
 ---
 
@@ -89,7 +89,8 @@ Same prefix, two distinct meanings.
 
 #### (b) OSS alternatives
 - **When**: forking a closed-source / relicensed product to signal "this one's open." Most 2020s examples are community responses to source-available license changes (SSPL, BUSL, ELv2, RSAL).
-- **Origin**: [`OpenTofu`](https://github.com/opentofu/opentofu) — fork announced Aug 25, 2023 after HashiCorp's Aug 10, 2023 BUSL relicense of Terraform. Joined the Linux Foundation in September.
+- **Lineage**: the pattern itself is older than the recent license-revolt wave — OpenSSH (1999), OpenJDK (2007), and OpenSearch (Elasticsearch fork, 2021) all predate it.
+- **Notable 2020s example**: [`OpenTofu`](https://github.com/opentofu/opentofu) — fork announced Aug 25, 2023 after HashiCorp's Aug 10, 2023 BUSL relicense of Terraform. Joined the Linux Foundation in September.
 
 **Notable repos:**
 - [`open-webui/open-webui`](https://github.com/open-webui/open-webui) ![](https://img.shields.io/github/stars/open-webui/open-webui?style=social)
@@ -149,7 +150,7 @@ The project scaffolder.
 The size flex.
 
 - **When**: your library is meaningfully smaller than the obvious alternative, and that's the headline feature.
-- **Loose hierarchy**: `nano < tiny < mini < micro`.
+- **Loose size feel** (not a real standard): `nano / tiny / mini / micro` all signal "small" — `nano` and `micro` are SI prefixes, `tiny` and `mini` are plain adjectives, so don't read this as a strict hierarchy.
 - **Origin**: [`ai/nanoid`](https://github.com/ai/nanoid) — 118 bytes (minified + brotli) vs uuid's 423 bytes.
 
 **Notable repos:**
@@ -235,14 +236,15 @@ The automation agent.
 
 ### `*-stack`
 
-The opinionated full-stack bundle.
+Two related senses, both pointing at "a bundle of layers."
 
-- **When**: packaging a specific combination of layers (frontend + backend + DB + ORM + …) as one product or scaffold. Implies opinionation, not flexibility.
+- **(a) Infrastructure / platform stack**: a coordinated set of services packaged together. [`openstack/openstack`](https://github.com/openstack/openstack) is the canonical example — a cloud operating system controlling compute, storage, and networking across a datacenter, not a web-app scaffold.
+- **(b) Branding label for a web/app stack**: a specific combination of frontend + backend + DB + ORM, more often a marketing term than a repo name. T3 Stack, MEAN stack, LAMP stack.
 
 **Notable repos:**
 - [`openstack/openstack`](https://github.com/openstack/openstack) ![](https://img.shields.io/github/stars/openstack/openstack?style=social)
 
-> "X-stack" is more common as a **branding label** (T3 Stack, MEAN stack, LAMP stack) than as a literal repo name. T3 Stack lives at [`t3-oss/create-t3-app`](https://github.com/t3-oss/create-t3-app), MEAN at [`linnovate/mean`](https://github.com/linnovate/mean) — the suffix shows up in the marketing, not the URL.
+> The branding-label sense rarely lands in repo names. T3 Stack actually lives at [`t3-oss/create-t3-app`](https://github.com/t3-oss/create-t3-app), MEAN at [`linnovate/mean`](https://github.com/linnovate/mean) — the suffix shows up in the marketing, not the URL.
 
 ---
 
@@ -266,7 +268,7 @@ LLM-powered apps and agents. Born after ChatGPT's Nov 2022 launch; exploded Marc
 | Suffix | Means | Notable example |
 |---|---|---|
 | `*-hub` | Central registry / multi-user platform | [`jupyterhub/jupyterhub`](https://github.com/jupyterhub/jupyterhub) ![](https://img.shields.io/github/stars/jupyterhub/jupyterhub?style=social) |
-| `*-lite` | Stripped-down variant | [`sqlite/sqlite`](https://github.com/sqlite/sqlite) ![](https://img.shields.io/github/stars/sqlite/sqlite?style=social) |
+| `*-lite` | Lightweight / embedded variant | [`sqlite/sqlite`](https://github.com/sqlite/sqlite) ![](https://img.shields.io/github/stars/sqlite/sqlite?style=social) — historical example of the "lite = lightweight, embeddable" naming sense, not a stripped-down fork |
 | `*-x` / `*X` | Extension / series / experimental | [`statelyai/xstate`](https://github.com/statelyai/xstate) ![](https://img.shields.io/github/stars/statelyai/xstate?style=social), [`nrwl/nx`](https://github.com/nrwl/nx) ![](https://img.shields.io/github/stars/nrwl/nx?style=social) |
 | `*-rs` / `*-py` / `*-go` / `*-js` | Language port or binding | Trend in 2024+: skip the suffix and pick a fresh name (`ripgrep`, `bat`, `fd`) |
 
@@ -274,7 +276,7 @@ LLM-powered apps and agents. Born after ChatGPT's Nov 2022 launch; exploded Marc
 
 ## Tool-specific patterns
 
-These aren't naming conventions — they're **rules a specific tool enforces** in its own ecosystem. Follow only when shipping for that tool.
+These aren't general naming conventions — they're **rules or strong conventions a specific tool enforces** in its own ecosystem. Some are required for auto-discovery; others are just compatibility signals. Follow only when shipping for that tool.
 
 | Pattern | Tool | Why |
 |---|---|---|
@@ -298,6 +300,6 @@ These aren't naming conventions — they're **rules a specific tool enforces** i
 **Notable repos:**
 - [`666ghj/MiroFish`](https://github.com/666ghj/MiroFish) ![](https://img.shields.io/github/stars/666ghj/MiroFish?style=social) — multi-agent swarm-intelligence prediction engine (Dec 2025; succeeded BettaFish)
 - [`666ghj/BettaFish`](https://github.com/666ghj/BettaFish) ![](https://img.shields.io/github/stars/666ghj/BettaFish?style=social) — "微舆", multi-agent public-opinion analysis across Chinese & international social platforms (2024)
-- [`fishaudio/fish-speech`](https://github.com/fishaudio/fish-speech) ![](https://img.shields.io/github/stars/fishaudio/fish-speech?style=social) — open-source TTS / voice cloning by [Hanabi AI](https://hanabi.ai/), a SF-based startup with Chinese-diaspora founders
+- [`fishaudio/fish-speech`](https://github.com/fishaudio/fish-speech) ![](https://img.shields.io/github/stars/fishaudio/fish-speech?style=social) — open-source TTS / voice cloning, part of the [Hanabi AI](https://hanabi.ai/) / Fish Audio voice-synthesis ecosystem
 - [`Usagi-org/ai-goofish-monitor`](https://github.com/Usagi-org/ai-goofish-monitor) ![](https://img.shields.io/github/stars/Usagi-org/ai-goofish-monitor?style=social) — Playwright + LLM monitor for Xianyu listings via natural-language queries (2025)
-- [`alibaba/fish-redux`](https://github.com/alibaba/fish-redux) ![](https://img.shields.io/github/stars/alibaba/fish-redux?style=social) — Flutter Redux framework from Alibaba's Xianyu team (2019, **unmaintained since Feb 2022**)
+- [`alibaba/fish-redux`](https://github.com/alibaba/fish-redux) ![](https://img.shields.io/github/stars/alibaba/fish-redux?style=social) — Flutter Redux framework from Alibaba's Xianyu team (2019; **`master` has had no commits since 2021**)
